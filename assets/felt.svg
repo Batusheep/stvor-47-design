@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="930" viewBox="0 0 1240 930">
+<defs>
+ <filter id="felt" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".36 .46" numOctaves="3" seed="41" result="fibres"/>
+  <feColorMatrix in="fibres" type="saturate" values="0"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0" intercept="1"/><feFuncR type="linear" slope="1.7" intercept="-.34"/><feFuncG type="linear" slope="1.7" intercept="-.34"/><feFuncB type="linear" slope="1.7" intercept="-.34"/></feComponentTransfer>
+  <feBlend in2="SourceGraphic" mode="overlay"/>
+ </filter>
+ <pattern id="weave" width="6" height="7" patternUnits="userSpaceOnUse"><path d="M1 0v7 M4 0v7" stroke="#fff" opacity=".18"/><path d="M0 2h6M0 5h6" stroke="#000" opacity=".27"/></pattern>
+ <linearGradient id="tape"><stop stop-color="#181c1b"/><stop offset=".15" stop-color="#333635"/><stop offset=".42" stop-color="#282927"/><stop offset=".51" stop-color="#141513"/><stop offset=".62" stop-color="#262826"/><stop offset=".9" stop-color="#333635"/><stop offset="1" stop-color="#171916"/></linearGradient>
+ <linearGradient id="leaf"><stop stop-color="#152e25"/><stop offset=".5" stop-color="#304d45"/><stop offset="1" stop-color="#466056"/></linearGradient>
+ <linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16211e"/><stop offset="1" stop-color="#16211e" stop-opacity="0"/></linearGradient>
+</defs>
+<g transform="rotate(-16 620 460)">
+ <g filter="url(#felt)">
+ <rect x="-300" y="-400" width="1840" height="1730" fill="#b46b52"/>
+ <rect x="-300" y="-220" width="1840" height="1130" fill="#863d29" rx="60"/>
+ <rect x="-300" y="908" width="1840" height="180" fill="url(#shadow)" opacity=".7"/>
+ <rect x="-300" y="-300" width="1840" height="1150" fill="#ada596" rx="45"/>
+ <rect x="-300" y="-300" width="1840" height="1100" fill="#d9d4c6" rx="45"/>
+ <rect x="-300" y="660" width="1840" height="106" fill="url(#shadow)"/>
+ <rect x="-300" y="-310" width="1840" height="986" rx="85" fill="#213931"/>
+ <rect x="-300" y="-350" width="1840" height="970" rx="85" fill="url(#leaf)"/>
+ <path d="M-300 618H1540" stroke="#65766a" stroke-width="4"/>
+ <path d="M275 -300V620" stroke="#131d18" opacity=".5" stroke-width="185"/>
+ </g>
+ <rect x="194" y="-300" width="162" height="923" rx="7" fill="url(#tape)"/>
+ <rect x="194" y="-300" width="162" height="923" rx="7" fill="url(#weave)"/>
+ <path d="M224 -300V610 M326 -300V610" stroke="#151515" stroke-width="9" stroke-dasharray="24 9" stroke-linecap="round"/>
+ <path d="M222 -300V610 M324 -300V610" stroke="#9d9a8b" stroke-width="5" stroke-dasharray="24 9" stroke-linecap="round"/>
+ <g transform="translate(645 212)">
+ <rect x="0" y="8" width="470" height="190" rx="6" fill="#14241b" opacity=".68"/>
+ <rect width="470" height="190" rx="6" fill="#b65437"/>
+ <text x="231" y="148" fill="#f3eddd" font-family="Arial,sans-serif" font-size="152" font-weight="bold" text-anchor="middle" letter-spacing="-8">47</text>
+ <rect width="470" height="190" rx="6" fill="url(#weave)"/>
+ <rect x="10" y="9" width="450" height="172" rx="2" fill="none" stroke="#83371f" stroke-width="3.5" stroke-dasharray="13 6"/>
+ </g></g></svg>

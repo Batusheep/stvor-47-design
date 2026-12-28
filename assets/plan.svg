@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 375">
+<defs><pattern id="keyboard" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="8" rx="1" fill="#868f87"/></pattern></defs>
+<g stroke="#c6c7bc" fill="none"><path d="M35 55H605V360H35Z"/><path d="M35 350H605 M320 55V360" stroke-dasharray="4 7"/></g>
+<rect x="95" y="96" width="450" height="170" fill="#dfe4db"/>
+<path d="M98 266V99H542V266" fill="none" stroke="#304d45" stroke-width="6"/>
+<g stroke="#a95034" stroke-width="1.4" fill="none"><path d="M95 41V18 M545 41V18 M95 30H276 M364 30H545 M568 96H594 M568 266H594 M582 96V133 M582 229V266"/><path d="M95 52V95M545 52V95M550 96H567M550 266H567" stroke-dasharray="4 5"/></g>
+<g fill="#83412c" font-family="Arial,sans-serif" font-size="21" text-anchor="middle"><text x="320" y="37">900 мм</text><text transform="translate(575 181) rotate(-90)">340 мм</text></g>
+<rect x="232" y="143" width="176" height="122" fill="#c6cbc4" stroke="#727f75" rx="7"/>
+<rect x="232" y="136" width="176" height="9" rx="3" fill="#49524f"/>
+<rect x="244" y="159" width="152" height="60" rx="2" fill="url(#keyboard)"/>
+<rect x="290" y="225" width="60" height="33" rx="4" fill="none" stroke="#96a096"/>
+<g transform="rotate(6 475 212)"><rect x="436" y="159" width="75" height="102" fill="#fffdf6" stroke="#adaea4"/><path d="M446 173h44M446 184h53M446 191h51M446 198h27M446 219h53M446 226h40" stroke="#bebfb6"/></g></svg>

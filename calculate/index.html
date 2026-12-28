@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru" data-page="calculate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Сравнение экранов и расчёт партии — Створ 47</title>
+<meta name="description" content="Сравните размеры и цены трёх складных экранов. Выберите цвет и количество от 10 штук одной модели. Стоимость доставки уточняется отдельно.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/calculate.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/calculate.js"></script>
+</head>
+<body id="top">
+<a class="s-skip" href="#content">К содержанию</a>
+<div class="notice"><div class="wrap"><span>Демонстрационный проект. Заявки не отправляются</span></div></div>
+<header class="wrap site-head">
+  <a href="../" class="wordmark" aria-label="Створ 47">Створ<i>47</i></a>
+  <nav id="links" aria-label="Основное меню"><a href="../#hero">Об экранах</a><a href="#compare">Сравнить размеры</a></nav>
+  <a href="#estimate" class="menu-link">Рассчитать партию <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button type="button" id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+  </button>
+</header>
+
+<main id="content" tabindex="-1"><div class="calc">
+<section class="wrap c-compare" id="compare" tabindex="-1">
+  <div class="c-intro">
+    <h1>Сравните экраны и рассчитайте стоимость партии</h1>
+    <p>Выберите одну модель для партии от 10 штук. Сравните ширину и высоту основной панели, затем проверьте, на сколько каждая боковина выступит в сторону кресла.</p>
+  </div>
+  <div class="c-grid"><article class="c-product">
+  <img src="../assets/model-70.svg" width="600" height="360" alt="">
+  <h2>Створ 70</h2><p>Для узкого места на общем столе.</p>
+  <p class="c-measure">Основная панель 700 × 420 мм.<br>Ширина боковины 280 мм.</p>
+  <p class="c-price"><strong>4 800 ₽</strong> за штуку</p>
+  <a class="s-button" href="#estimate" data-pick="70">Выбрать «Створ 70»<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+</article>
+<article class="c-product">
+  <img src="../assets/model-90.svg" width="600" height="360" alt="">
+  <h2>Створ 90</h2><p>Рекомендуем для обычного места с ноутбуком.</p>
+  <p class="c-measure">Основная панель 900 × 460 мм.<br>Ширина боковины 340 мм.</p>
+  <p class="c-price"><strong>6 100 ₽</strong> за штуку</p>
+  <a class="s-button" href="#estimate" data-pick="90">Выбрать «Створ 90»<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+</article>
+<article class="c-product">
+  <img src="../assets/model-110.svg" width="600" height="360" alt="">
+  <h2>Створ 110</h2><p>Для широкого стола, когда нужны и ноутбук, и место для бумаг.</p>
+  <p class="c-measure">Основная панель 1100 × 500 мм.<br>Ширина боковины 400 мм.</p>
+  <p class="c-price"><strong>7 200 ₽</strong> за штуку</p>
+  <a class="s-button" href="#estimate" data-pick="110">Выбрать «Створ 110»<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+</article></div>
+  <p class="c-caption">Размеры указаны в миллиметрах. У каждого экрана две боковины той же высоты, что и основная панель.</p>
+</section>
+<section class="c-band" id="estimate" tabindex="-1">
+  <div class="wrap">
+    <div class="c-intro">
+      <h2>Сколько будут стоить экраны без доставки</h2>
+      <p>Если вы выбрали экран на главной, его модель и цвет уже в расчёте. При смене модели цвет и количество сохраняются.</p>
+    </div>
+    <div class="c-config">
+      <div class="c-options">
+        <fieldset><legend>Модель</legend>
+          <div class="c-options-row"><label><input type="radio" name="model" value="70" data-price="4800"><span>Створ 70</span></label>
+<label><input type="radio" name="model" value="90" data-price="6100" checked><span>Створ 90</span></label>
+<label><input type="radio" name="model" value="110" data-price="7200"><span>Створ 110</span></label></div>
+        </fieldset>
+        <fieldset><legend>Цвет войлока</legend>
+          <div class="c-options-row">
+            <label><input type="radio" name="felt" value="chalk"><span>Мел</span></label>
+            <label><input type="radio" name="felt" value="pine" checked><span>Хвоя</span></label>
+            <label><input type="radio" name="felt" value="clay"><span>Глина</span></label>
+          </div>
+          <p class="c-caption">Все три оттенка стоят одинаково.</p>
+        </fieldset>
+        <div class="c-count">
+          <label for="quantity">Количество, шт.<span aria-hidden="true" id="quantity-figure"> · 10</span></label>
+          <div class="c-step">
+            <button type="button" id="less" aria-label="Уменьшить на один" disabled>−</button>
+            <input id="quantity" size="4" inputmode="numeric" pattern="[0-9]+" autocomplete="off" required
+                   data-min="10" value="10">
+            <button type="button" id="more" aria-label="Увеличить на один">+</button>
+          </div>
+        </div>
+        <div id="count-error" role="alert" hidden>
+          <strong id="invalid-count-title">Если количество указано неверно</strong>
+          <p data-invalid="empty">Укажите, сколько экранов вам нужно.</p>
+          <p data-invalid="integer">Введите целое число без дробной части.</p>
+          <p data-invalid="minimum">В одной партии должно быть не меньше 10 экранов.</p>
+        </div>
+      </div>
+      <div class="c-bill">
+        <div role="status" aria-atomic="true">
+          <div id="bill-valid">
+            <p id="bill-selection">Створ 90 · Хвоя · 10 шт.</p>
+            <p class="c-equation"><span id="bill-formula">6 100 ₽ × 10</span> = <strong id="bill-total">61 000 ₽</strong></p>
+          </div>
+          <p id="bill-invalid" hidden>Исправьте количество, чтобы увидеть сумму и перейти к запросу.</p>
+        </div>
+        <p class="c-caption">Цены на 28 декабря 2026 года. Скидок и доплат за цвет нет.</p>
+        <a href="#request" id="to-request" class="s-button">Перейти к пробной форме <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a>
+        <a class="s-link" href="#compare"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12H3m7-7-7 7 7 7"/></svg> Снова сравнить размеры</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap c-conditions" id="conditions">
+  <h2>Доставку считаем отдельно по городу</h2>
+  <div>
+    <p>Экраны отправляем транспортной компанией. Для уточнения срока и стоимости перевозки нужен город получателя.</p>
+    <p>Заключаем договор с юридическим лицом или ИП после согласования спецификации. На сайте нет оплаты и заключения договора.</p>
+    <p>Когда согласуем цену, изготовим образец. Срок изготовления партии — 12 рабочих дней с утверждения образца. Время в пути в этот срок не входит.</p>
+    <a class="s-link" href="../terms/">Прочитать условия использования <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</section>
+<section class="wrap c-request" id="request" tabindex="-1">
+  <div class="c-overview">
+    <p class="c-kicker">Пробная форма</p>
+    <h2>Проверьте запрос на расчёт партии</h2>
+    <p>Используйте только учебные примеры. Не указывайте свои данные. Вы сможете посмотреть, что произойдёт при успехе и при ошибке.</p>
+    <div class="c-review">
+      <h3>Ваш выбор</h3>
+      <p id="summary">Створ 90 · Хвоя · 10 шт.</p>
+      <p id="no-choice" class="c-alert" hidden>Сначала выберите модель, цвет и количество в расчёте.</p>
+      <a class="s-link" id="edit" href="#estimate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12H3m7-7-7 7 7 7"/></svg> Изменить модель, цвет или количество</a>
+    </div>
+  </div>
+  <form id="trial" aria-label="Пробная форма" autocomplete="off" novalidate>
+    <p class="c-alert" id="trial-errors" role="alert" hidden>Подсказки при заполнении</p>
+    <fieldset>
+      <legend>Город доставки · обязательно</legend>
+      <output id="example-city" hidden></output>
+      <button type="button" data-field="city" data-value="Примерск" data-remove="Убрать город"
+              aria-describedby="no-city" class="c-example">Выбрать Примерск</button>
+      <p class="c-alert" id="no-city" hidden>Выберите учебный город доставки.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Рабочая почта для ответа · обязательно</legend>
+      <output id="example-email" hidden></output>
+      <button type="button" data-field="email" data-value="office@stvor47.example" data-remove="Убрать почту"
+              aria-describedby="no-email email-format" class="c-example">Выбрать office@stvor47.example</button>
+      <button type="button" id="bad-email" class="s-link">Проверить адрес с ошибкой</button>
+      <p class="c-alert" id="no-email" hidden>Выберите учебную рабочую почту.</p>
+      <p class="c-alert" id="email-format" role="alert" hidden>В адресе не хватает знака @ или домена. Выберите office@stvor47.example.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Имя · по желанию</legend>
+      <output id="example-name" hidden></output>
+      <button type="button" data-field="name" data-value="Пример" data-remove="Убрать имя" class="c-example">Подставить учебное имя</button>
+    </fieldset>
+    <a class="s-link" href="../privacy/">Прочитать политику обработки данных <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <div class="c-agree">
+      <label><input id="agreement" type="checkbox" required autocomplete="off" aria-describedby="agreement-note no-agreement">
+        <span>Даю согласие на обработку данных для ответа на мой запрос.</span>
+      </label>
+      <p id="no-agreement" class="c-alert" hidden>Чтобы продолжить пробу, отметьте согласие на обработку данных.</p>
+      <a class="s-link" href="../consent-request/" data-focus-back="agreement">Открыть текст согласия <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <p id="agreement-note" class="c-caption">Отметка нужна только для пробного запроса. Для расчёта стоимости она не нужна.</p>
+    </div>
+    <p class="c-warning">Демонстрационный проект. Заявки не отправляются</p>
+    <div class="c-trials">
+      <button class="s-button" type="submit" id="success">Показать успешную пробу <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+      <button class="s-button c-secondary" type="button" id="failure">Показать сбой</button>
+    </div>
+    <div class="c-links">
+      <button type="reset" class="s-link">Очистить пробную форму</button>
+      <a class="s-link" href="#contact">Почта для вопросов <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a>
+    </div>
+  </form>
+</section>
+<section class="c-band" id="result" tabindex="-1" hidden aria-labelledby="result-title">
+  <div class="wrap c-result">
+    <h2 id="result-title">Результат пробного запроса</h2>
+    <div id="trial-success" hidden>
+      <h3>Проба прошла успешно</h3>
+      <p>Это имитация. Заявка не отправлена. Письма с расчётом не будет.</p>
+      <h4>Что сверить с руководителем перед утверждением образца</h4>
+      <p>Сопоставьте модель с шириной места, проверьте оттенок при освещении офиса и убедитесь, что боковины не мешают работать за столом.</p>
+      <a class="s-link" href="../#measure">Свериться с инструкцией по замеру <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="s-link" href="#estimate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12H3m7-7-7 7 7 7"/></svg> Изменить расчёт</a>
+    </div>
+    <div id="trial-failure" hidden>
+      <h3>Пробный сбой</h3>
+      <p>Запрос не отправлен. Ваш выбор и учебные значения остались в форме. Проверьте их и повторите пробу.</p>
+      <button type="button" class="s-button" id="retry">Повторить пробу <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+      <a class="s-link" href="#request" id="correct"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12H3m7-7-7 7 7 7"/></svg> Вернуться к форме</a>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site-foot" id="contact" tabindex="-1">
+  <div class="wrap">
+    <div class="sf-heading">
+      <a href="../" class="wordmark" aria-label="Створ 47">Створ<i>47</i></a>
+      <a href="../calculate/#compare" class="menu-link">Сравнение и расчёт <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="sf-contact">
+      <section>
+        <h2>Вопросы об экранах</h2>
+        <p id="hello">hello@stvor47.example</p>
+        <button type="button" class="s-link" data-copy="hello"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></svg><span>Скопировать адрес для вопросов</span></button>
+        <p role="status"></p>
+        <small>Будни 10–18 по Москве</small>
+      </section>
+      <section>
+        <h2>Обращения по данным и отзыв согласия</h2>
+        <p id="rights-email">privacy@stvor47.example</p>
+        <button type="button" class="s-link" data-copy="rights-email"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></svg><span>Скопировать адрес для обращений</span></button>
+        <p role="status"></p>
+      </section>
+      <small>Оба адреса учебные. Письма на них не поступают. Звонков и приёма посетителей нет.</small>
+    </div>
+    <div class="sf-seller">
+      <div><h2>Продавец и оператор по проектам документов</h2><p>Вымышленное ООО «Створ 47». Условный адрес 000000, г. Примерск, ул. Макетная, д. 47. Учебные реквизиты — ИНН 0000000000, ОГРН 0000000000000.</p></div>
+      <nav aria-label="Документы">
+        <a href="../privacy/">Политика обработки данных</a>
+        <a href="../consent-request/">Согласие на обработку данных</a>
+        <a href="../terms/">Условия использования</a>
+        <button type="button" data-preferences aria-haspopup="dialog">Настройки cookie</button>
+        <p id="cookie-state" role="status"></p>
+      </nav>
+    </div>
+    <dialog id="cookie-choice" aria-labelledby="cookie-title" aria-describedby="cookie-why cookie-duration">
+      <h2 id="cookie-title">Настройки cookie</h2>
+      <p id="cookie-why">Разрешить пробный показ статистики интереса к моделям? Даже если вы согласитесь, сайт не подключит трекеры и не отправит сведения о просмотрах.</p>
+      <p id="cookie-duration">На этом устройстве мы запомним только ваш выбор и срок его действия — до 90 дней. Изменить решение можно внизу любой страницы.</p>
+      <a class="s-link" id="cookie-info" href="../privacy/#technologies">Как работает выбор <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <p id="cookie-current" role="status"></p>
+      <div class="sf-actions">
+        <button type="button" class="s-button" data-decision="accepted">Принять</button>
+        <button type="button" class="s-button" data-decision="declined">Отклонить</button>
+      </div>
+      <button type="button" class="s-link" data-dismiss>Закрыть без изменений</button>
+    </dialog>
+    <template id="sf-messages">
+      <span data-key="copied">Адрес скопирован.</span>
+      <span data-key="failed">Не удалось скопировать адрес. Выделите его и скопируйте вручную.</span>
+      <span data-key="accepted">Вы разрешили пробный показ. Сбор статистики выключен.</span>
+      <span data-key="declined">Вы отклонили пробный показ. Сравнение и расчёт доступны.</span>
+      <span data-key="temporary">Браузер не сохранил выбор. Он действует, пока открыта страница.</span>
+    </template>
+  </div>
+</footer>
+
+</body>
+</html>
