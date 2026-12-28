@@ -7,15 +7,56 @@
   const site = new URL(original === 'home' ? './' : '../', location.href);
   const byId = id => document.getElementById(id);
   const oneOf = (value, allowed, fallback) => allowed.includes(value) ? value : fallback;
+  const colours = ['chalk','pine','clay'];
+  function readSelection(params) {
+    const quantity = params.get('qty');
+    root.dataset.model = oneOf(params.get('model'), ['70','90','110'], '90');
+    root.dataset.felt = oneOf(params.get('felt'), colours, 'pine');
+    root.dataset.qty = /^\d+$/.test(quantity) && BigInt(quantity) >= 10n ? String(BigInt(quantity)) : '10';
+  }
   const params = new URLSearchParams(location.search);
-  const quantity = params.get('qty');
-  root.dataset.model = oneOf(params.get('model'), ['70','90','110'], '90');
-  root.dataset.felt = oneOf(params.get('felt'), ['chalk','pine','clay'], 'pine');
-  root.dataset.qty = /^\d+$/.test(quantity) && BigInt(quantity) >= 10n ? String(BigInt(quantity)) : '10';
+  readSelection(params);
+  const party = byId('party');
+  const prices = party && JSON.parse(party.dataset.prices);
+  const swatches = party && document.querySelectorAll('#hero [data-hue]');
+  let returning = params.has('model') || params.has('felt') || params.has('qty');
+  function showParty() {
+    if (!party) return;
+    const {model, felt, qty} = root.dataset;
+    const active = returning || model !== '90' || felt !== 'pine' || qty !== '10';
+    party.hidden = !active;
+    byId('sample-label').hidden = model === '90';
+    for (const link of document.querySelectorAll('.site-head .menu-link, .story .estimate')) {
+      if (active && root.dataset.page === 'home') link.setAttribute('aria-describedby', 'party');
+      else link.removeAttribute('aria-describedby');
+    }
+    if (!active) return;
+    const colour = swatches[colours.indexOf(felt)].dataset.hue;
+    const amount = BigInt(prices[model]) * BigInt(qty);
+    byId('party-choice').textContent = 'Створ ' + model + ' · ' + colour + ' · ' + qty + ' шт.';
+    byId('party-total').textContent = amount.toLocaleString('ru-RU', {useGrouping:'always'}) + ' ₽';
+  }
+
+  // Back may restore the home page from before the selection was made.
+  // Only the calculator's product options travel with its navigation entry.
+  const navigationKey = 'stvor47:' + site.pathname + ':selection';
+  if (party) window.addEventListener('pageshow', event => {
+    const nav = window.navigation;
+    if (nav?.activation?.navigationType !== 'traverse') return;
+    const selection = nav.activation.from?.getState()?.[navigationKey];
+    if (!selection) return;
+    returning = true;
+    readSelection(new URLSearchParams(selection));
+    const home = new URL(location.href);
+    for (const key of ['model','felt','qty']) home.searchParams.set(key, root.dataset[key]);
+    history.replaceState(history.state, '', home);
+    if (!event.persisted) swatches[colours.indexOf(root.dataset.felt)].click();
+  });
 
   // Only public product options travel across pages. Local anchors keep their native URLs.
   const targets = new WeakMap();
   function updateLinks() {
+    showParty();
     for (const link of document.querySelectorAll('a[href]')) {
       if (!targets.has(link)) {
         const path = link.getAttribute('href');
@@ -29,7 +70,8 @@
         continue;
       }
       const model = link.dataset.model || root.dataset.model;
-      if (model !== '90' || root.dataset.felt !== 'pine' || (root.dataset.qty && root.dataset.qty !== '10') || link.dataset.model) {
+      const resumeHome = original === 'calculate' && url.pathname === site.pathname;
+      if (resumeHome || model !== '90' || root.dataset.felt !== 'pine' || (root.dataset.qty && root.dataset.qty !== '10') || link.dataset.model) {
         url.searchParams.set('model', model);
         url.searchParams.set('felt', root.dataset.felt);
         if (root.dataset.qty) url.searchParams.set('qty', root.dataset.qty);
@@ -42,9 +84,12 @@
     if (root.dataset.page !== 'calculate' || !root.dataset.qty) return;
     const url = new URL(location.href);
     const {model, felt, qty} = root.dataset;
-    if (!url.search && model === '90' && felt === 'pine' && qty === '10') return;
-    url.search = new URLSearchParams({model, felt, qty}).toString();
-    if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+    if (url.search || model !== '90' || felt !== 'pine' || qty !== '10') {
+      url.search = new URLSearchParams({model, felt, qty}).toString();
+      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+    }
+    const nav = window.navigation;
+    if (nav?.currentEntry) nav.updateCurrentEntry({state:{[navigationKey]:{model, felt, qty}}});
   }
   new MutationObserver(syncSelection).observe(root, {
     attributes:true, attributeFilter:['data-model','data-felt','data-qty']
